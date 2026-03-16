@@ -3,7 +3,7 @@ import shutil
 from datetime import datetime
 
 # Path to your Downloads directory
-downloads_dir = os.path.join(os.path.expanduser("-"),"Downloads")
+downloads_dir = os.path.join(os.path.expanduser("~"),"Downloads")
 
 # List all files in the Downloads directory
 files = os.listdir(downloads_dir)
@@ -33,7 +33,9 @@ for file in files:
     os.makedirs(directory, exist_ok=True)
 
     # Move the file to the new directory
-    shutil.move(file_path, directory)
-
+    try:
+        shutil.move(file_path, directory)
+        print(f"Moved '{file}' to {directory}'")
     # Print a confirmation message
-    print(f"Moved '{file}' to '{directory}'")
+    except Exception as e:
+        print(f"Could not move '{file}: {e}")
